@@ -1,0 +1,355 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bgGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--clr-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--clr-border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.3;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+}
+
+.bgGlow {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 500px;
+  background: radial-gradient(ellipse, rgba(59, 130, 246, 0.07) 0%, transparent 70%);
+}
+
+.themeToggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+
+.themeToggle:hover {
+  border-color: var(--clr-amber);
+  background: var(--clr-amber-dim);
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brandIcon {
+  font-size: 44px;
+  color: var(--clr-amber);
+  line-height: 1;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--clr-text);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.brandName span { color: var(--clr-amber); }
+
+.brandTagline {
+  font-size: 12px;
+  color: var(--clr-text3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+
+/* Card */
+.card {
+  width: 100%;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.cardHeader { text-align: center; }
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--clr-text);
+  line-height: 1;
+}
+
+.cardSubtitle {
+  font-size: 14px;
+  color: var(--clr-text3);
+  margin-top: 6px;
+}
+
+/* Stepper */
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+
+.stepBubble {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--clr-border2);
+  color: var(--clr-text3);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--clr-bg2);
+  transition: all var(--transition);
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.stepLabel {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--clr-text3);
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+.stepLine {
+  width: 72px;
+  height: 2px;
+  background: var(--clr-border2);
+  margin: 0 4px;
+  transition: background var(--transition);
+}
+
+/* Active step */
+.stepActive .stepBubble {
+  border-color: var(--clr-amber);
+  background: var(--clr-amber-dim);
+  color: var(--clr-amber);
+}
+
+.stepActive .stepLabel { color: var(--clr-amber); }
+
+/* Done step */
+.stepDone .stepBubble {
+  border-color: var(--clr-green);
+  background: var(--clr-green-dim);
+  color: var(--clr-green);
+}
+
+.stepDone .stepLabel { color: var(--clr-green); }
+
+.stepDone + .step .stepLine,
+.stepDone .stepLine {
+  background: var(--clr-green);
+}
+
+/* Auth error */
+.authError {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--clr-red-dim);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-md);
+  color: var(--clr-red);
+  font-size: 13px;
+  font-weight: 500;
+  animation: fadeIn 0.2s ease;
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: slideIn 0.25s ease forwards;
+}
+
+.passWrapper {
+  position: relative;
+}
+
+.passWrapper input { padding-right: 44px; }
+
+.passToggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 4px;
+  color: var(--clr-text3);
+  line-height: 1;
+}
+
+.stepActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.stepActions > * { flex: 1; }
+
+/* Review card */
+.reviewCard {
+  background: var(--clr-bg2);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.reviewAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--clr-amber);
+  color: #0f1117;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.reviewRows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reviewRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.reviewLabel {
+  color: var(--clr-text3);
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.reviewValue {
+  color: var(--clr-text);
+  font-weight: 500;
+  text-align: right;
+  word-break: break-all;
+}
+
+.reviewNote {
+  font-size: 12px;
+  color: var(--clr-text3);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Bottom links */
+.switchLink {
+  text-align: center;
+  font-size: 13px;
+  color: var(--clr-text3);
+  padding-top: 4px;
+  border-top: 1px solid var(--clr-border);
+}
+
+.switchAnchor {
+  color: var(--clr-amber);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.switchAnchor:hover { color: var(--clr-amber-light); }
+
+.footer {
+  font-size: 12px;
+  color: var(--clr-text3);
+}
+
+@media (max-width: 480px) {
+  .card { padding: 24px 18px; }
+  .stepLine { width: 48px; }
+  .reviewCard { flex-direction: column; align-items: center; }
+  .reviewRows { width: 100%; }
+}
