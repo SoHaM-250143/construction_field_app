@@ -199,4 +199,4 @@ src/
 
 ---
 
-*Built as a technical assignment for Construction Field Management App.*
+Built as a technical assignment for Construction Field Management App.
